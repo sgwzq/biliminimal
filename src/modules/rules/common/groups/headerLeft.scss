@@ -340,6 +340,7 @@ html[common-hide-nav-channel-panel-popover] {
 
     // 新版顶栏
     // New navigation bar.
+    .home-page-panel-entry,
     .left-entry-main .left-entry__item:nth-child(1) {
         .v-popover {
             display: none !important;
