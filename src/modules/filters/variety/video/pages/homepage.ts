@@ -354,7 +354,7 @@ export const videoFilterHomepageEntry = async () => {
                 mainFilter.videoPubdateFilter.isEnable)
         ) {
             showNotice(
-                '[bilibili-cleaner] 视频过滤在当前首页不生效\n' +
+                '[BiliMinimal] 视频过滤在当前首页不生效\n' +
                     '当前网址包含 index.html 后缀\n' +
                     '请使用无后缀首页 https://www.bilibili.com/',
             )

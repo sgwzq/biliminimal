@@ -1,3 +1,5 @@
+import project from './package.json' with { type: 'json' }
+import { readFileSync } from 'node:fs'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
@@ -5,9 +7,12 @@ import monkey, { cdn } from 'vite-plugin-monkey'
 import tailwindcss from '@tailwindcss/vite'
 import tailwindShadowDOM from 'vite-plugin-tailwind-shadowdom'
 
-const updateUrlBase =
-    'https://update.greasyfork.org/scripts/479861/bilibili%20' +
-    '%E9%A1%B5%E9%9D%A2%E5%87%80%E5%8C%96%E5%A4%A7%E5%B8%88'
+const releaseRepo = process.env.CLEANER_RELEASE_REPO ?? new URL(project.homepage).pathname.slice(1)
+if (!/^[\w.-]+\/[\w.-]+$/.test(releaseRepo)) {
+    throw new Error('CLEANER_RELEASE_REPO must be a GitHub owner/repository')
+}
+const updateUrlBase = `https://github.com/${releaseRepo}/releases/latest/download/${project.name}`
+const icon = readFileSync(new URL('./images/minimal-tv-icon.png', import.meta.url))
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -18,16 +23,16 @@ export default defineConfig({
         monkey({
             entry: 'src/main.ts',
             userscript: {
-                name: 'bilibili 页面净化大师',
-                namespace: 'http://tampermonkey.net/',
-                version: '4.5.18',
+                name: 'BiliMinimal',
+                namespace: project.homepage,
+                version: project.version,
                 description:
                     '净化 B站/哔哩哔哩 页面，支持「精简功能、播放器净化、' +
                     '过滤视频、过滤评论、全站黑白名单」，' +
                     '提供 300+ 功能，定制自己的 B 站',
-                author: 'festoney8',
-                homepage: 'https://github.com/festoney8/bilibili-cleaner',
-                supportURL: 'https://github.com/festoney8/bilibili-cleaner',
+                author: project.author,
+                homepage: project.homepage,
+                supportURL: project.homepage + '/issues',
                 license: 'MIT',
                 match: ['*://*.bilibili.com/*'],
                 exclude: [
@@ -52,12 +57,13 @@ export default defineConfig({
                     '*://www.bilibili.com/toy/*',
                     '*://www.bilibili.com/btoy/*',
                 ],
-                icon: 'https://www.bilibili.com/favicon.ico',
+                icon: `data:image/png;base64,${icon.toString('base64')}`,
                 'run-at': 'document-start',
                 downloadURL: updateUrlBase + '.user.js',
                 updateURL: updateUrlBase + '.meta.js',
             },
             build: {
+                metaFileName: true,
                 externalGlobals: {
                     vue: cdn.npmmirror('Vue', 'dist/vue.global.prod.js'),
                 },

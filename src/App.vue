@@ -53,7 +53,7 @@
         </PanelComp>
         <PanelComp
             v-if="notice"
-            title="Bilibili Cleaner"
+            title="BiliMinimal"
             :width-percent="28"
             :height-percent="25"
             :min-width="280"

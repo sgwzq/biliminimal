@@ -56,7 +56,7 @@ body:
   - type: input
     id: env_plugin
     attributes:
-      label: 本脚本(bilibili-cleaner) 版本
+      label: 本脚本(biliminimal) 版本
       description: 可尝试更新本脚本到最新版，检查是否还会出问题
       placeholder: 最新
     validations:

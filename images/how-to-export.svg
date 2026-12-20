@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="601" viewBox="0 0 1920 601" role="img" aria-labelledby="title desc">
   <title id="title">导出脚本与设置</title>
-  <desc id="desc">已安装脚本 → 勾选 Bilibili Cleaner → 导出 → 开始。</desc>
+  <desc id="desc">已安装脚本 → 勾选 BiliMinimal → 导出 → 开始。</desc>
   <style>
     text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #202124; }
     .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
@@ -55,7 +55,7 @@
   <text x="696" y="218.3" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">自动</text>
   <path d="M854 209.0 l5 5 l5 -5" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="876" y="197" width="500" height="27" rx="0" fill="white" stroke="#aaa" stroke-width="1"/>
-  <text x="882" y="218" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">净化大师</text>
+  <text x="882" y="218" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">BiliMinimal</text>
   <rect x="1667" y="194" width="58" height="35" rx="4" fill="#f4f4f4" stroke="#aeb3b8" stroke-width="1"/>
   <text x="1696.0" y="217.45" font-size="17" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="middle">关闭</text>
   <rect x="0" y="249" width="1920" height="64" rx="0" fill="#fff"/>
@@ -76,7 +76,7 @@
   <text x="93" y="351" font-size="18" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">69</text>
   <rect x="184" y="336" width="27" height="18" rx="9.0" fill="#638c25"/>
   <circle cx="202.0" cy="345.0" r="6.0" fill="white"/>
-  <text x="296" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">bilibili 页面净化大师</text>
+  <text x="296" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">BiliMinimal</text>
   <text x="597" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">1.1.0</text>
   <text x="708" y="351" font-size="19" fill="#202124" style="fill:#202124" font-weight="400" text-anchor="start">116 KB</text>
   <rect x="1076" y="339" width="22" height="15.84" rx="4" fill="white" stroke="#00aeec" stroke-width="3"/>

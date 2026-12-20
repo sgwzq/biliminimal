@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="144" viewBox="0 0 460 144" role="img" aria-labelledby="title desc">
+  <title id="title">BiliMinimal — Minimal TV</title>
+  <desc id="desc">A simple screen with a minus sign.</desc>
+  <g transform="translate(8 8)">
+    <rect x="4" y="4" width="120" height="120" rx="29" fill="#00A9DE"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 24L57 36M81 24L71 36"/>
+    <rect x="27" y="36" width="74" height="58" rx="14"/>
+    <path d="M47 65H81" stroke-width="9"/>
+  </g>
+  </g>
+  <g font-family="Inter, Arial, Helvetica, sans-serif">
+    <text x="159" y="74" font-size="46" font-weight="700" letter-spacing="-1.7" fill="#142B42">Bili<tspan fill="#007EAD">Minimal</tspan></text>
+    <text x="161" y="104" font-size="18" letter-spacing="0.15" fill="#4D6677">Less clutter. More control.</text>
+  </g>
+</svg>

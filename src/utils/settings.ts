@@ -21,7 +21,7 @@ export function exportSettings() {
     )
     const link = document.createElement('a')
     link.href = url
-    link.download = 'bilibili-cleaner-settings.json'
+    link.download = 'biliminimal-settings.json'
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

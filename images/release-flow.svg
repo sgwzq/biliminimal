@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" aria-labelledby="title"><title id="title">GitHub Releases</title>
+<rect width="800" height="170" rx="16" fill="#edf8fb"/>
+<g font-family="system-ui,sans-serif" fill="#163849"><text x="20" y="32" font-size="22" font-weight="700">GitHub Releases</text>
+<g transform="translate(20 49)"><rect width="236" height="105" rx="10" fill="white"/><text x="15" y="26" font-size="16" fill="#08657c">版本标签 · Tag</text><text x="15" y="59" font-size="21" font-weight="600">vX.Y.Z</text><text x="15" y="86" font-size="16">package.json</text></g>
+<text x="259" y="107">→</text>
+<g transform="translate(280 49)"><rect width="236" height="105" rx="10" fill="white"/><text x="15" y="26" font-size="16" fill="#08657c">构建 · Build</text><text x="15" y="59" font-size="21" font-weight="600">pnpm build</text><text x="15" y="86" font-size="16">GitHub Actions</text></g>
+<text x="519" y="107">→</text>
+<g transform="translate(540 49)"><rect width="236" height="105" rx="10" fill="white"/><text x="15" y="26" font-size="16" fill="#08657c">发布 · Publish</text><text x="15" y="59" font-size="21" font-weight="600">biliminimal.user.js</text><text x="15" y="86" font-size="16">biliminimal.meta.js</text></g>
+</g></svg>

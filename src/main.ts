@@ -1,3 +1,4 @@
+import { homepage } from '../package.json'
 import { language, t } from './i18n'
 import { showNotice } from './stores/notice'
 import { GM_registerMenuCommand, GM_unregisterMenuCommand } from '$'
@@ -91,7 +92,7 @@ const menu = () => {
                 })
             } else {
                 register('🚫 视频过滤设置', () => {
-                    showNotice('[bilibili-cleaner] 本页面不支持视频过滤')
+                    showNotice('[BiliMinimal] 本页面不支持视频过滤')
                 })
             }
 
@@ -101,7 +102,7 @@ const menu = () => {
                 })
             } else {
                 register('🚫 评论过滤设置', () => {
-                    showNotice('[bilibili-cleaner] 本页面不支持评论过滤')
+                    showNotice('[BiliMinimal] 本页面不支持评论过滤')
                 })
             }
             if (dynamicStore.isPageValid()) {
@@ -110,7 +111,7 @@ const menu = () => {
                 })
             } else {
                 register('🚫 动态过滤设置', () => {
-                    showNotice('[bilibili-cleaner] 本页面不支持动态过滤')
+                    showNotice('[BiliMinimal] 本页面不支持动态过滤')
                 })
             }
 
@@ -120,7 +121,7 @@ const menu = () => {
                 })
             } else {
                 register('🚫 专栏过滤设置', () => {
-                    showNotice('[bilibili-cleaner] 本页面不支持专栏过滤')
+                    showNotice('[BiliMinimal] 本页面不支持专栏过滤')
                 })
             }
 
@@ -134,10 +135,7 @@ const menu = () => {
                 settingsOpen.value = true
             })
             register('💬 问题反馈', () => {
-                window.open(
-                    'https://github.com/festoney8/bilibili-cleaner',
-                    '_blank',
-                )
+                window.open(homepage + '/issues', '_blank')
             })
         },
         { immediate: true },

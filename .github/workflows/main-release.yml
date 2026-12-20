@@ -22,76 +22,15 @@ jobs:
             - name: install dependencies
               run: pnpm install --frozen-lockfile
 
-            # build and save
-            - name: build and save file
-              run: |
-                  pnpm run build
-                  rm -rf release && mkdir release
-                  cp dist/bilibili-cleaner.user.js release/
-
-            # multi version, change metadata
-            - name: jsdelivr, github, greasyfork version
-              run: |
-                  cd release
-
-                  make_variant() {
-                      local file="bilibili-cleaner.$1.user.js"
-                      local url="$2/$file"
-                      sed -e "s|^// @downloadURL.*|// @downloadURL  $url|" \
-                          -e "s|^// @updateURL.*|// @updateURL    $url|" \
-                          bilibili-cleaner.user.js > "$file"
-                  }
-
-                  repo=festoney8/bilibili-cleaner
-                  make_variant jsdelivr \
-                      "https://cdn.jsdelivr.net/gh/$repo@release"
-                  make_variant github \
-                      "https://raw.githubusercontent.com/$repo/release"
-
-                  mv bilibili-cleaner.user.js \
-                      bilibili-cleaner.greasyfork.user.js
-                  cd ..
-
-            # release
-            - name: get version num
-              id: get_vernum
-              run: |
-                  version=${{ github.ref_name }}
-                  vernum=$( echo $version | sed 's/[^0-9]//g')
-                  echo "New version: $vernum"
-                  echo "VERSION_NUM=$vernum" >> "$GITHUB_OUTPUT"
-
-            - name: release action
+            - name: verify release version
+              run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+            - name: build release
+              env:
+                  CLEANER_RELEASE_REPO: ${{ github.repository }}
+              run: pnpm run build
+            - name: publish userscript and update metadata
               uses: ncipollo/release-action@v1
               with:
-                  artifacts: 'release/*.js'
-                  allowUpdates: true
-                  replacesArtifacts: true
+                  artifacts: 'dist/biliminimal.user.js,dist/biliminimal.meta.js'
+                  artifactErrorsFailBuild: true
                   generateReleaseNotes: true
-                  body: "## [更新日志](https://github.com/festoney8/\
-                      bilibili-cleaner/blob/main/CHANGELOG.md#\
-                      ${{ steps.get_vernum.outputs.VERSION_NUM }})"
-                  token: ${{ secrets.GITHUB_TOKEN }}
-
-            # commit to release branch
-            - name: checkout
-              uses: actions/checkout@v6
-              with:
-                  ref: release
-                  path: branch-release
-
-            - name: commit and push
-              run: |
-                  cd branch-release
-                  rm -f *.user.js
-                  cp -R ../release/* ./
-                  ls -lah
-                  git config user.name "github-actions[bot]"
-                  git config user.email \
-                      "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add .
-                  git status
-                  git commit -m "CI: release ${{ github.ref_name }}"
-                  git push
-
-# vi: set shiftwidth=4 tabstop=4 expandtab:

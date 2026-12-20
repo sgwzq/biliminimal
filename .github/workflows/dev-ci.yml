@@ -39,7 +39,7 @@ jobs:
             - name: upload-artifact
               uses: actions/upload-artifact@v6
               with:
-                  name: bilibili-cleaner
+                  name: biliminimal
                   path: dist/*
 
 # vi: set shiftwidth=4 tabstop=4 expandtab:

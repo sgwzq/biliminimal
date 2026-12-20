@@ -1,15 +1,29 @@
 <div align="center">
-<img src="../../images/cleaner-wordmark.svg" height="100" alt="bilibili-cleaner">
-<h1>Bilibili Cleaner</h1>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="../../images/minimal-tv-logo-dark.svg">
+<img src="../../images/minimal-tv-logo.svg" height="100" alt="BiliMinimal">
+</picture>
+
 </div>
 
 [简体中文](../../README.md) · [English](README.en.md)
 
-[Install](#install) · [Usage](#usage) · [Browser support](#browser-support) · [Compatibility](#compatibility) · [Transfer settings](#transfer-settings) · [Development](#development)
+[Features](#features) · [Install](#install) · [Usage](#usage) · [Browser support](#browser-support) · [Compatibility](#compatibility) · [Transfer settings](#transfer-settings) · [Development](#development)
 
-Customize the navigation bar, video lists, player and comment section. Filter recommendations by duration, creator, title or BV ID, comments by user, keyword, type or level, and activity posts by creator or video title.
+## Features
 
-![Preview of video filters, comment filters and page layout settings](../../images/preview.svg)
+> **BiliMinimal is an independent fork maintained by sgwzq**, based on [festoney8’s bilibili-cleaner](https://github.com/festoney8/bilibili-cleaner).
+
+Clean up the desktop navigation bar, player and comment section. Filter videos by duration, creator, title or BV ID, comments by author, keyword, type or level, and activity posts by creator or video title.
+
+**What this fork adds**
+
+- Hide all homepage recommendations and keep a search box for finding videos directly.
+- Hide the Home link’s channel menu on search pages. Hide right-side header popups together or individually, including the signed-in avatar menu. A separate global setting suppresses login prompts.
+- Use Chinese, English, Japanese or Korean in the settings panels. Page detection also recognizes the overseas `/en/` and `/zh-Hans/` paths.
+- Transfer settings with a JSON file. To migrate, export settings from the original script, disable it, then [import the file in BiliMinimal](#transfer-settings).
+
+![Overview of homepage search, header popup controls and JSON settings transfer](../../images/preview.svg)
 
 ## Install
 
@@ -19,7 +33,7 @@ Firefox users can skip to [Choose a release](#choose-a-release). On Chrome or Ed
 
 1. Right-click the toolbar icon for your userscript manager (Tampermonkey, Violentmonkey, or ScriptCat).
 2. Select **Manage extension**.
-3. If you see **Allow user scripts**, turn it on.
+3. Turn on **Allow user scripts** if the option appears.
 4. Enable **Developer mode** on the extensions page.
 5. Restart the browser.
 
@@ -36,26 +50,7 @@ Firefox users can skip to [Choose a release](#choose-a-release). On Chrome or Ed
 
 Check that your browser and userscript manager meet the [browser support requirements](#browser-support).
 
-| Source | Install | Release |
-| --- | --- | --- |
-| Greasy Fork | [Install from Greasy Fork](https://greasyfork.org/scripts/479861) | Stable |
-| GitHub | [Install from GitHub](https://raw.githubusercontent.com/festoney8/bilibili-cleaner/release/bilibili-cleaner.github.user.js) | Test |
-| jsDelivr CDN | [Install from jsDelivr](https://cdn.jsdelivr.net/gh/festoney8/bilibili-cleaner@release/bilibili-cleaner.jsdelivr.user.js) | Test, for when GitHub is hard to reach |
-
-## Cleanup examples
-
-![A feed with unwanted cards, the filter controls, and the resulting feed](../../images/cleanup-guide.svg)
-
-<details>
-<summary>See example pages</summary>
-
-![Filter settings](../../images/screenshot-filter.webp)
-![Player](../../images/screenshot-video.webp)
-![Homepage](../../images/screenshot-homepage.webp)
-![Activity feed](../../images/screenshot-dynamic.webp)
-![Popular videos](../../images/screenshot-popular.webp)
-
-</details>
+[Install BiliMinimal](https://github.com/sgwzq/biliminimal/releases/latest/download/biliminimal.user.js)
 
 ## Usage
 
@@ -70,11 +65,11 @@ Open your userscript manager on the Bilibili page you want to customize. Each pa
 | Comment filters | Video, series, activity and creator pages |
 | Activity filters | Activity feed |
 
-Enable the shortcut button to access controls from the corner of the page. The night mode command switches between light and dark themes. [Back up your settings](#transfer-settings) periodically if you maintain many rules or blocklist entries.
+Enable the shortcut button to access controls from the corner of the page. The night mode command switches between light and dark themes. [Back up your settings](#transfer-settings) regularly if you use many rules or have a long blocklist. Always make a backup before switching computers or browsers.
 
 ### Page cleanup
 
-Rules target the current signed-in desktop layout. Some controls depend on a premium account. Combine rules and adjust browser zoom to suit your display. If the creator support payment window fails with a NaN error, disable URL parameter cleanup and reload before retrying. On special-event livestreams, setting changes may require a reload and bullet-comment cleanup may have no effect.
+BiliMinimal targets the current desktop version of Bilibili. Combine rules and adjust browser zoom to suit your display. If the creator support payment window fails with a NaN error, disable URL parameter cleanup and reload before retrying. On special-event livestreams, reload the page after changing settings. Bullet comment cleanup does not work on these streams.
 
 ### Video and comment filters
 
@@ -82,7 +77,7 @@ Video pages have independent switches but share title keyword lists. An allowlis
 
 Title keywords and comment blocklist keywords ignore case. For a regular expression, enclose the pattern in slashes, for example `/abc|\d+/`. The script supplies the `ius` flags. Short keywords and broad patterns can hide many results and trigger repeated loading. Keep allowlist patterns specific for the same reason. [See the collection of example title keywords (Chinese).](../../NOTE.md)
 
-For duration filtering, start with 60–90 seconds to avoid losing shorter videos you enjoy. Use the [homepage](https://www.bilibili.com/) without an explicit index.html suffix. The popular, weekly and ranking pages are convenient places to update creator lists.
+For duration filtering, start with 60–90 seconds to avoid losing shorter videos you enjoy. The script recognizes `/index.html` as the homepage, but enabling video filters there can trigger a notice directing you to the [root homepage](https://www.bilibili.com/). The popular, weekly and ranking pages are convenient places to update creator lists.
 
 ## Browser support
 
@@ -114,7 +109,7 @@ The script targets desktop pages. Firefox or Edge with Tampermonkey is the sugge
 <details>
 <summary><a href="https://github.com/the1812/Bilibili-Evolved">Bilibili-Evolved</a></summary>
 
-Most features work together. With the Evolved navigation bar or night mode, let Evolved hide the top banner and turn off Cleaner's banner rule. Otherwise, use Cleaner's rule and disable the corresponding Evolved rule. The Evolved clean and minimal homepage layouts take over the homepage.
+BiliMinimal focuses on page cleanup, while Bilibili-Evolved offers a broader set of tools. Most features are distinct. For content cleanup, BiliMinimal alone covers the essentials.
 
 </details>
 
@@ -128,14 +123,14 @@ Compatible. Gate already includes creator and title filters for its homepage.
 <details>
 <summary><a href="https://github.com/MotooriKashin/Bilibili-Old">Bilibili Old Player</a></summary>
 
-Disable Cleaner in the manager when using the old player. It takes over the page.
+Disable BiliMinimal in the manager when using the old player. It takes over the page.
 
 </details>
 
 <details>
 <summary><a href="https://github.com/xmcp/pakku.js">Pakku.js</a></summary>
 
-Compatible and recommended for use alongside Cleaner.
+Compatible and recommended for use alongside BiliMinimal.
 
 </details>
 
@@ -149,7 +144,7 @@ Select the original Bilibili homepage in BewlyBewly for compatibility. Its redes
 ## Transfer settings
 
 1. On the source device, open the userscript manager on Bilibili, choose **Import or export settings**, then **Export JSON file**.
-2. Copy the file to the destination device. Install Cleaner there, open the same menu and select **Browse for JSON file…**.
+2. Copy the file to the destination device. Install BiliMinimal there, open the same menu and select **Browse for JSON file…**.
 3. Choosing the file merges its settings and reloads the page. Matching keys take the imported values. Other settings are preserved.
 
 Normal updates retain local settings. Repeat the transfer manually to copy later changes between devices.
@@ -170,7 +165,7 @@ Normal updates retain local settings. Repeat the transfer manually to copy later
 <details>
 <summary>Branches</summary>
 
-Submit pull requests to <code>dev</code>. The <code>main</code> branch is for test and stable releases. CI maintains the GitHub and JSDelivr distribution files on <code>release</code>.
+Submit pull requests to <code>dev</code>. The <code>main</code> branch is for test and stable releases.
 
 </details>
 
@@ -208,3 +203,13 @@ Use Node.js 24+, pnpm 12+, and a recent Chrome, Edge or Firefox installation wit
 ## Acknowledgments
 
 [vite-plugin-monkey](https://github.com/lisonge/vite-plugin-monkey) · [Vue](https://vuejs.org/) · [VueUse](https://github.com/vueuse/vueuse) · [Pinia](https://github.com/vuejs/pinia) · [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) · [Headless UI](https://github.com/tailwindlabs/headlessui)
+
+## Publishing
+
+1. Update the version in `package.json` and commit the change.
+2. Tag that commit with the matching version (for example, `v1.2.3` for version `1.2.3`) and push the tag.
+3. GitHub Actions checks the version, builds the project and attaches two files to the release. Install `biliminimal.user.js`. The userscript manager reads `biliminimal.meta.js` to check for updates.
+
+![A version tag triggers a build and publishes the userscript and update metadata](../../images/release-flow.svg)
+
+Local builds default to updates from `sgwzq/biliminimal`. Set `CLEANER_RELEASE_REPO=owner/repository` in the build environment to select a different GitHub release source.

@@ -1,32 +1,31 @@
 <div align="center">
-<img src="./images/cleaner-wordmark.svg" height="100" alt="bilibili-cleaner">
-<h1>bilibili 页面净化大师</h1>
-<a href="https://greasyfork.org/zh-CN/scripts/479861"><img alt="Greasyfork Version" src="https://img.shields.io/greasyfork/v/479861?style=flat-square"></a>
-<a href="https://greasyfork.org/zh-CN/scripts/479861"><img alt="Downloads Total" src="https://img.shields.io/greasyfork/dt/479861?style=flat-square"></a>
-<a href="https://greasyfork.org/zh-CN/scripts/479861"><img alt="Downloads Per Day" src="https://img.shields.io/greasyfork/dd/479861?style=flat-square"></a>
-<a href="https://greasyfork.org/zh-CN/scripts/479861"><img alt="Rating" src="https://img.shields.io/greasyfork/rating-count/479861?style=flat-square"></a>
-<br>
-<br>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="./images/minimal-tv-logo-dark.svg">
+<img src="./images/minimal-tv-logo.svg" height="100" alt="BiliMinimal">
+</picture>
 
 [简体中文](README.md) · [English](docs/i18n/README.en.md)
 
-[安装使用](#安装) / [功能介绍](#功能介绍) / [浏览器适配](#浏览器适配) / [净化效果](#净化效果对比) / [插件兼容](#与其他-bilibili-插件的兼容性) / [数据备份](#数据导入与导出)
+[安装](#安装) / [使用](#使用) / [功能介绍](#功能介绍) / [浏览器适配](#浏览器适配) / [插件兼容](#与其他-bilibili-插件的兼容性) / [数据备份](#数据导入与导出)
 <br>
 <br>
 
 </div>
 
-## 功能：页面净化优化、视频/评论/动态过滤
+## 功能
 
-- **页面净化优化**：净化顶栏、视频列表、播放器、评论区等，去除无用元素，优化部分功能
+> **BiliMinimal 由 sgwzq 独立维护**，基于 festoney8 的 [bilibili-cleaner](https://github.com/festoney8/bilibili-cleaner)。
 
-- **视频过滤**：根据时长、UP 主、标题关键词、BV 号等筛选视频推荐
+精简桌面版 B 站的顶栏、播放器和评论区。可按时长、UP 主、标题或 BV 号过滤视频，按用户名、关键词、类型或等级过滤评论，也可按 UP 主或视频标题过滤动态。
 
-- **评论过滤**：根据用户名、关键词、评论类型、用户等级筛选评论
+**本项目新增功能**
 
-- **动态过滤**：根据用户名、视频标题等筛选动态
+- 隐藏全部首页推荐视频，保留搜索框，方便直接搜索想看的内容。
+- 可隐藏搜索页「首页」入口的分区弹窗，也可统一或单独隐藏顶栏右侧弹窗，包括登录后的头像菜单。登录提示可在全站设置中关闭。
+- 设置面板支持中文、英语、日语和韩语。页面识别也支持海外用户常见的 `/en/` 和 `/zh-Hans/` 路径。
+- 通过 JSON 文件迁移设置。从原脚本迁移时，先导出设置，再停用原脚本，最后在 BiliMinimal 中[导入文件](#数据导入与导出)。
 
-![视频过滤、评论过滤及页面布局设置预览](images/preview.svg)
+![首页搜索、顶栏弹窗控制与 JSON 设置迁移示意图](images/preview.svg)
 
 ## 安装
 
@@ -36,7 +35,7 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 
 1. 右键单击脚本管理器（暴力猴/篡改猴/脚本猫）
 2. 点击 "管理扩展程序"
-3. 如果看到"允许运行用户脚本" 选项，打开这个选项开关
+3. 如果看到就打开"允许运行用户脚本"选项开关
 4. 启用 "开发者模式"
 5. 重启浏览器
 
@@ -51,27 +50,7 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 
 浏览器和脚本管理器需满足 [**浏览器适配**](#浏览器适配) 要求
 
-| **更新源**   | **链接**                                                                                                         | **介绍**               |
-| ------------ | ---------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| Greasyfork   | [前往 Greasyfork 安装](https://greasyfork.org/zh-CN/scripts/479861)                                              | 稳定版                 |
-| Github       | [点击安装](https://raw.githubusercontent.com/festoney8/bilibili-cleaner/release/bilibili-cleaner.github.user.js) | 测试版                 |
-| JSDelivr CDN | [点击安装](https://cdn.jsdelivr.net/gh/festoney8/bilibili-cleaner@release/bilibili-cleaner.jsdelivr.user.js)     | 测试版，解决连接性问题 |
-
-## 净化效果对比
-
-<details><summary>展开查看</summary>
-
-![](images/screenshot-filter.webp)
-
-![](images/screenshot-video.webp)
-
-![](images/screenshot-homepage.webp)
-
-![](images/screenshot-dynamic.webp)
-
-![](images/screenshot-popular.webp)
-
-</details>
+[安装 BiliMinimal](https://github.com/sgwzq/biliminimal/releases/latest/download/biliminimal.user.js)
 
 ## 使用
 
@@ -96,9 +75,8 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 
 ### 1. 页面净化
 
-- 净化新版 bilibili 网页，默认用户已登录，大会员体验最佳
+- 净化新版 bilibili 网页
 - 混搭各种功能，调节浏览器缩放比例，可得到满意的页面效果
-- 不做老版本页面适配，不做未登录状态适配
 - 已知问题：
     - 给 UP 主充电时，若出现 **充电窗口载入失败 (报错NaN)**，请关闭通用项「URL参数净化」，刷新页面再充电
     - 特殊活动直播，调节脚本设置后需刷新页面才生效，弹幕净化不生效
@@ -111,7 +89,7 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 - 启用 BV 号过滤后，右键单击视频标题即可屏蔽
 - 「标题关键词过滤」和「标题关键词白名单」大小写不敏感，均支持正则
 - 正则用 `/ ... /` 括起来，如：`/abc|\d+/`，无需flag（默认`ius`模式，大小写不敏感，支持跨行）
-- 视频过滤在带 `index.html` 后缀的首页不生效，请使用无后缀首页 https://www.bilibili.com/
+- 脚本将 `/index.html` 识别为首页，但启用视频过滤时可能提示改用[无后缀首页](https://www.bilibili.com/)。
 
 > [!NOTE]
 >
@@ -179,14 +157,7 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 <details>
 <summary><a href="https://github.com/the1812/Bilibili-Evolved">Bilibili-Evolved</a></summary>
 
-- 绝大多数功能兼容，小部分功能重复，均不会产生崩坏
-
-- **隐藏首页banner**
-    - 使用「Evolved 夜间模式」时，开启 Evolved 的「隐藏顶部横幅」，关闭本脚本的「隐藏 banner」
-    - 使用「Evolved 顶栏」时，开启 Evolved 的「隐藏顶部横幅」，关闭本脚本的「隐藏 banner」
-    - 不使用「Evolved 顶栏」时，关闭 Evolved 的「隐藏顶部横幅」，开启本脚本的「隐藏 banner」
-
-- **清爽首页、极简首页** 会接管首页布局，本脚本对其无效
+本脚本专注于清理，而bilibili-evolved是一个通用脚本。大部分功能不重叠，内容清理部分本脚本功能足够。
 
 </details>
 
@@ -241,7 +212,6 @@ Firefox 无需操作，Edge / Chrome 操作如下：
 
 - main 用于发布测试版和稳定版。
 - dev 用于开发，请向该分支提交 PR。
-- release 由 CI 管理，用于存储 GitHub 和 JSDelivr 的发布文件。
 
 </details>
 
@@ -281,3 +251,13 @@ Node.js ≥ 24、pnpm ≥ 12，以及安装了 Tampermonkey 或 Violentmonkey �
 - [pinia](https://github.com/vuejs/pinia)
 - [tailwindcss](https://github.com/tailwindlabs/tailwindcss)
 - [headlessui](https://github.com/tailwindlabs/headlessui)
+
+## 发布
+
+1. 修改 `package.json` 中的版本号并提交。
+2. 给该提交打上对应的版本标签（例如版本 `1.2.3` 对应 `v1.2.3`），然后推送标签。
+3. GitHub Actions 校验版本、构建并发布两个文件。安装时选择 `biliminimal.user.js`，脚本管理器会读取 `biliminimal.meta.js` 检查更新。
+
+![推送版本标签后，CI 构建并发布脚本及更新元数据](images/release-flow.svg)
+
+本地构建默认从 `sgwzq/biliminimal` 获取更新。要指定其他 GitHub 发布源，可在构建环境中设置 `CLEANER_RELEASE_REPO=owner/repository`。
